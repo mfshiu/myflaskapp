@@ -11,7 +11,7 @@ app.config["SECRET_KEY"] = os.environ.get(
 DATABASE_URL = os.environ["DATABASE_URL"]
 
 @app.route("/")
-def index():
+def index():   
     conn = psycopg2.connect(DATABASE_URL)
     cur = conn.cursor()
     cur.execute('SELECT check_in_date, check_out_date, '
